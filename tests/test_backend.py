@@ -14,17 +14,16 @@ def test_root_endpoint_returns_running_status():
     }
 
 
-def test_analyze_change_returns_mocked_result():
+def test_analyze_change_returns_risk_result():
     payload = {
         "change_title": "Router firmware update",
         "change_description": "Upgrade edge routers before maintenance window",
-        "affected_service": "Core Edge",
+        "affected_service": "Identity Service",
         "change_type": "Maintenance",
     }
     response = client.post("/analyze-change", json=payload)
     assert response.status_code == 200
-    assert response.json() == {
-        "risk_score": 72,
-        "risk_level": "Medium",
-        "summary": "Mock analysis result",
-    }
+    data = response.json()
+    assert 0 <= data["risk_score"] <= 100
+    assert data["risk_level"] in {"Low", "Medium", "High"}
+    assert "Risk assessment" in data["summary"]

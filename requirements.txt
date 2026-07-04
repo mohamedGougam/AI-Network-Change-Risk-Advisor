@@ -3,3 +3,5 @@ uvicorn[standard]==0.32.0
 pydantic-settings==2.3.4
 streamlit==1.39.0
 requests==2.32.3
+neo4j==5.26.0
+python-dotenv==1.0.1

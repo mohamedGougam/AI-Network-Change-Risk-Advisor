@@ -33,3 +33,13 @@ How to open Neo4j Browser:
 Use the credentials from `.env` or `.env.example`:
 - Username: `neo4j`
 - Password: `password`
+
+## Seed Neo4j graph data
+
+Before running the seed script, ensure Neo4j is running:
+`docker compose up -d`
+
+Then run:
+`python -m backend.data.seed_graph`
+
+The script is idempotent and will not duplicate existing nodes or relationships.
